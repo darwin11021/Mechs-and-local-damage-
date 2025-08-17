@@ -1,0 +1,15 @@
+.sheet-header {
+  background-color: #222;
+  color: #eee;
+  padding: 8px;
+  border-bottom: 2px solid #555;
+}
+.sheet-body {
+  padding: 10px;
+  font-family: sans-serif;
+}
+.quick-cal {
+  margin-top: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}

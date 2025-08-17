@@ -1,0 +1,37 @@
+<div class="sheet-header">
+  <h2>{{name}}</h2>
+  <p>Calibration: {{system.calibration.state}}</p>
+</div>
+
+<div class="sheet-body">
+  <h3>HP: {{system.hp.total}} | Armor: {{system.armor.total}}</h3>
+  <ul>
+    {{#each system.hp.localized}}
+      <li>{{@key}}: HP {{this}} / AP {{lookup ../system.armor.localized @key}}</li>
+    {{/each}}
+  </ul>
+  <button type="button" class="quick-cal">Quick Calibration</button>
+</div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!event.target.classList.contains("quick-cal")) return;
+
+    const sheet = event.target.closest(".app.sheet");
+    if (!sheet) return;
+
+    const actor = game.actors.get(sheet.dataset.actorId);
+    if (!actor) return;
+
+    const roll = new Roll("1d20 + @skill", { skill: actor.system?.abilities?.int?.mod || 0 });
+    roll.roll({ async: false });
+    roll.toMessage({ flavor: `${actor.name} attempts a Quick Calibration!` });
+
+    if (roll.total >= 10) {
+      actor.update({"system.calibration.state": "Quick Calibrated"});
+      ui.notifications.info(`${actor.name} is now Quick Calibrated!`);
+    } else {
+      ui.notifications.warn(`${actor.name}'s Quick Calibration failed!`);
+    }
+  });
+</script>

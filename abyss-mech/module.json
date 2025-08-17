@@ -1,0 +1,15 @@
+{
+  "name": "abyss-mech",
+  "title": "Abyss Mech Expansion",
+  "description": "Adds Mech actors, calibration mechanics, and localized damage tracking to D&D 5e.",
+  "version": "0.1.0",
+  "minimumCoreVersion": "11",
+  "compatibleCoreVersion": "11",
+  "system": ["dnd5e"],
+  "author": "Darwin & Buddy",
+  "esmodules": ["mech.js"],
+  "styles": ["mech.css"],
+  "packs": [],
+  "scripts": [],
+  "templates": ["templates/mech-sheet.hbs"]
+}
